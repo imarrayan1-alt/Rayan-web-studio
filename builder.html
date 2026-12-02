@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayan Studio Website Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f9;color:#202333}
+header{background:#171b2e;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;color:#9b8cff}
+button{border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-weight:bold}
+.primary{background:#6955e8;color:white}
+main{max-width:1250px;margin:30px auto;padding:0 18px}
+h1{margin-bottom:8px}
+.muted{color:#777}
+.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:22px 0}
+.template{background:white;border:2px solid transparent;border-radius:12px;padding:20px;cursor:pointer}
+.template.active{border-color:#6955e8}
+.template .preview{height:90px;border-radius:8px;display:grid;place-items:center;font-size:27px;margin-bottom:12px}
+.workspace{display:grid;grid-template-columns:330px 1fr;gap:20px}
+.panel,.preview-area{background:white;border-radius:13px;padding:22px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;font:inherit}
+textarea{resize:vertical;min-height:85px}
+.preview-area{min-width:0}
+.site-preview{min-height:480px;border:1px solid #eee;border-radius:9px;overflow:hidden}
+.site-nav{padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.hero{text-align:center;padding:85px 8%;color:white}
+.hero h1{font-size:clamp(28px,5vw,48px)}
+.hero p{line-height:1.7}
+.hero button{margin-top:15px}
+.site-info{text-align:center;padding:35px 10%;line-height:1.7}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+@media(max-width:750px){.workspace{grid-template-columns:1fr}.hero{padding:55px 7%}}
+</style>
+</head>
+<body>
+<header>
+<h2>✦ Rayan Studio</h2>
+<span>FREE WEBSITE BUILDER</span>
+</header>
+<main>
+<h1>Create Your Website</h1>
+<p class="muted">Choose a template, customize your business website and preview it live.</p>
+
+<h3>1. Choose a template</h3>
+<div class="templates">
+<div class="template active" data-type="business" onclick="choose(this)">
+<div class="preview" style="background:#e9e5ff">🏢</div>
+<strong>Business</strong><p class="muted">Professional business site</p>
+</div>
+<div class="template" data-type="restaurant" onclick="choose(this)">
+<div class="preview" style="background:#ffebd9">🍽️</div>
+<strong>Restaurant</strong><p class="muted">Food and restaurant site</p>
+</div>
+<div class="template" data-type="portfolio" onclick="choose(this)">
+<div class="preview" style="background:#dff2ff">🎨</div>
+<strong>Portfolio</strong><p class="muted">Personal portfolio site</p>
+</div>
+<div class="template" data-type="shop" onclick="choose(this)">
+<div class="preview" style="background:#e0f4e5">🛍️</div>
+<strong>Online Shop</strong><p class="muted">Product showcase site</p>
+</div>
+</div>
+
+<h3>2. Customize your website</h3>
+<div class="workspace">
+<section class="panel">
+<label>Business name</label>
+<input id="name" value="My Business" oninput="update()">
+
+<label>Headline</label>
+<input id="headline" value="Welcome to My Business" oninput="update()">
+
+<label>Description</label>
+<textarea id="description" oninput="update()">We provide quality products and services for our customers. Contact us today to learn more.</textarea>
+
+<label>Button text</label>
+<input id="buttonText" value="Contact Us" oninput="update()">
+
+<label>Background colour</label>
+<input id="colour" type="color" value="#6955e8" oninput="update()">
+
+<label>Contact email</label>
+<input id="email" type="email" placeholder="your@email.com" oninput="update()">
+
+<div class="actions">
+<button class="primary" onclick="downloadSite()">Download Website</button>
+</div>
+</section>
+
+<section class="preview-area">
+<h3>3. Live Preview</h3>
+<div class="site-preview" id="sitePreview"></div>
+<p class="muted">Preview updates automatically as you edit.</p>
+</section>
+</div>
+</main>
+
+<script>
+let selected="business";
+
+function choose(el){
+document.querySelectorAll(".template").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
+selected=el.dataset.type;
+const headlines={
+business:"Welcome to Our Business",
+restaurant:"Delicious Food, Made With Love",
+portfolio:"Hello, I'm a Creative Professional",
+shop:"Discover Our Products"
+};
+document.getElementById("headline").value=headlines[selected];
+update();
+}
+
+function esc(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function update(){
+const name=esc(document.getElementById("name").value);
+const headline=esc(document.getElementById("headline").value);
+const description=esc(document.getElementById("description").value).replace(/\n/g,"<br>");
+const button=esc(document.getElementById("buttonText").value);
+const colour=document.getElementById("colour").value;
+const email=esc(document.getElementById("email").value);
+const emoji={business:"🏢",restaurant:"🍽️",portfolio:"🎨",shop:"🛍️"};
+document.getElementById("sitePreview").innerHTML=`
+<div class="site-nav">
+<strong>${emoji[selected]} ${name}</strong>
+<span>Home　 About　 Contact</span>
+</div>
+<div class="hero" style="background:${colour}">
+<h1>${headline}</h1>
+<p>${description}</p>
+<button style="background:white;color:${colour}"
+onclick="if('${email}')location.href='mailto:'+ '${email}'">
+${button}
+</button>
+</div>
+<div class="site-info">
+<h2>About ${name}</h2>
+<p>${description}</p>
+${email?`<p>Contact: ${email}</p>`:""}
+</div>`;
+}
+
+function downloadSite(){
+const content=document.getElementById("sitePreview").innerHTML;
+const css=`<style>
+body{margin:0;font-family:Arial,sans-serif;color:#222}
+.site-nav{padding:22px 7%;display:flex;justify-content:space-between}
+.hero{text-align:center;padding:80px 8%;color:white}
+.hero h1{font-size:42px}
+.hero p{line-height:1.7}
+.hero button{padding:13px 22px;border:0;border-radius:8px}
+.site-info{text-align:center;padding:35px 10%;line-height:1.7}
+</style>`;
+const html=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(document.getElementById("name").value)}</title>${css}</head><body>${content}</body></html>`;
+const blob=new Blob([html],{type:"text/html"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="my-business-website.html";a.click();
+URL.revokeObjectURL(url);
+}
+update();
+</script>
+</body>
+</html>
