@@ -1,131 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rayan Web Studio creates clean, mobile-friendly websites for small businesses.">
-  <meta name="theme-color" content="#f4f4ed">
-  <title>Rayan Web Studio | Websites for Small Businesses</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aryan Web Studio — Websites made simple</title>
+<meta name="description" content="Aryan Web Studio helps you create clean, modern websites with a simple website builder.">
+<style>
+:root{--cream:#f5f1e8;--paper:#fffdf8;--ink:#191916;--muted:#77746c;--line:#e2ddd2;--accent:#b98b54}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,"DM Sans",Arial,sans-serif;line-height:1.6}
+header{padding:22px clamp(20px,6vw,80px);display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font:500 24px Georgia,serif;letter-spacing:-.5px}.brand span{color:var(--accent)}
+nav{display:flex;gap:25px;align-items:center}nav a{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink);text-decoration:none}
+.hero{min-height:76vh;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:clamp(45px,8vw,105px) clamp(20px,8vw,110px)}
+.eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted)}
+h1{font:500 clamp(42px,6.8vw,82px)/1.04 Georgia,serif;letter-spacing:-2.6px;margin:18px 0 24px;max-width:760px}
+.lead{font-size:17px;color:var(--muted);max-width:570px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;padding:14px 22px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-size:13px;font-weight:650;transition:.2s}
+.btn.dark{background:var(--ink);color:var(--cream)}.btn.light{color:var(--ink);background:transparent}.btn:hover{transform:translateY(-2px)}
+.visual{min-height:390px;background:#e7dfd1;border-radius:10px;position:relative;overflow:hidden;padding:28px;display:flex;align-items:center;justify-content:center}
+.mock{width:min(100%,440px);background:var(--paper);border:1px solid #d7d0c4;border-radius:7px;box-shadow:0 25px 65px #19191618;overflow:hidden;transform:rotate(2deg)}
+.mock-top{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.mock-content{padding:32px 26px}.mock-content small{color:var(--muted);letter-spacing:1.5px}.mock-content h2{font:38px/1.05 Georgia,serif;margin:14px 0}.mock-content p{font-size:12px;color:var(--muted);max-width:250px}
+.mock-blocks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}.mock-blocks div{height:78px;background:#eee7dc;border-radius:4px}.mock-blocks div:last-child{background:#d7c6aa}
+section{padding:78px clamp(20px,8vw,110px)}.section-head{max-width:700px;margin-bottom:34px}.section-head h2{font:500 clamp(32px,4.5vw,52px)/1.1 Georgia,serif;margin:12px 0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:var(--paper);border:1px solid var(--line);padding:27px;border-radius:7px}.num{font:26px Georgia,serif;color:var(--accent)}.feature h3{font:23px Georgia,serif;margin:15px 0 8px}.feature p{color:var(--muted);font-size:14px;margin:0}
+.builder-cta{background:var(--ink);color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}.builder-cta h2{font:500 clamp(34px,4.5vw,55px)/1.1 Georgia,serif;margin:10px 0}.builder-cta p{color:#c9c4b8;max-width:560px}.builder-cta .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+footer{padding:25px clamp(20px,6vw,80px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto}.visual{min-height:300px}.features{grid-template-columns:1fr}.builder-cta{align-items:flex-start}h1{letter-spacing:-1.5px}nav{gap:14px}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="#home" aria-label="Rayan Web Studio home">Rayan<span>Web Studio</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a class="nav-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">WEBSITES THAT HELP SMALL BUSINESSES GROW</p>
-        <h1>Your next website can make a <span>great first impression.</span></h1>
-        <p class="intro">
-          I design simple, polished websites that help local businesses look professional
-          and make it easy for customers to get in touch.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#contact">Let’s build your website <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#work">See sample work</a>
-        </div>
-        <p class="small-note">Friendly service <span>·</span> Clear communication <span>·</span> Designed for mobile</p>
-      </div>
-
-      <div class="hero-card" aria-label="Sample website design preview">
-        <div class="browser-bar">
-          <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span>yourbusiness.com</span>
-        </div>
-        <div class="mock-site">
-          <div class="mock-nav"><strong>GOODDAY</strong><span>HOME　 ABOUT　 CONTACT</span></div>
-          <div class="mock-content">
-            <p>MADE WITH CARE</p>
-            <h2>A little more<br>good in your day.</h2>
-            <span class="mock-button">DISCOVER MORE <span aria-hidden="true">↗</span></span>
-          </div>
-          <div class="mock-sun" aria-hidden="true"></div>
-          <div class="mock-caption">A sample website concept</div>
-        </div>
-      </div>
-      <div class="hero-decoration" aria-hidden="true">✳</div>
-    </section>
-
-    <section class="trust-strip" aria-label="Design principles">
-      <span class="trust-lead">GOOD DESIGN SHOULD FEEL SIMPLE</span>
-      <span>Thoughtful layouts</span>
-      <span>Mobile-friendly pages</span>
-      <span>Built around your goals</span>
-    </section>
-
-    <section class="section services" id="services">
-      <div class="section-heading">
-        <p class="eyebrow">HOW I CAN HELP</p>
-        <h2>A website that works as hard as you do.</h2>
-        <p>From a first online presence to a much-needed refresh, I can help you show up with confidence.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card">
-          <span class="card-number">01</span>
-          <h3>Small business websites</h3>
-          <p>Clear, welcoming pages that tell customers what you do and how to reach you.</p>
-        </article>
-        <article class="service-card">
-          <span class="card-number">02</span>
-          <h3>Landing pages</h3>
-          <p>A focused page for a service, event, or new idea—with one clear next step.</p>
-        </article>
-        <article class="service-card">
-          <span class="card-number">03</span>
-          <h3>Website refreshes</h3>
-          <p>A cleaner look and a smoother experience for a site that needs a fresh start.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section work" id="work">
-      <div class="work-copy">
-        <p class="eyebrow">A SAMPLE CONCEPT</p>
-        <h2>Goodday Café</h2>
-        <p>A warm, welcoming concept for a neighborhood café. This sample shows the kind of clean, friendly style I can create for a small business.</p>
-        <a class="text-link" href="#contact">Have a project in mind? <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="work-art" role="img" aria-label="Sunlit neighborhood cafe interior">
-        <div class="work-sun" aria-hidden="true"></div>
-        <div class="work-label">GOODDAY<br><small>COFFEE · BAKES · GOOD DAYS</small></div>
-        <div class="work-cup" aria-hidden="true">G</div>
-      </div>
-    </section>
-
-    <section class="section about" id="about">
-      <div class="about-mark" aria-hidden="true">A<span>W</span></div>
-      <div class="about-copy">
-        <p class="eyebrow">A LITTLE ABOUT ME</p>
-        <h2>Personal attention, from first idea to final detail.</h2>
-        <pI’m rayan, a web designer building clear, mobile-friendly websites for small businesses. I keep each project straightforward and shape every page around the business and its customerss>I’m Rayan, a beginner web designer building simple, useful websites for small businesses. I keep the process clear, listen to what you need, and shape each page around your customers.</p>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
-      <h2>Let’s make your business easier to find.</h2>
-      <p>Tell me a little about your business and what you’d like your website to do.</p>
-      <!-- Replace hello@example.com with your own email address`` before sharing the site. -->
-      <a class="button button-light" href="mailto:i.m.arrayan1@gmail.com?subject=Website%20project">Email rayan <span aria-hidden="true">↗</span></a>
-      <p class="contact-note">Free first conversation <span>·</span> No pressure</p>
-    </section>
-  </main>I’m Rayan, a web designer building clear, mobile-friendly websites for small businesses. I keep each project straightforward and shape every page around the business and its customers.
-
-  <footer>
-    <a class="logo" href="#home" aria-label="Rayan Web Studio home">Rayan<span>Web Studio</span></a>
-    <p>Thoughtful websites for small businesses.</p>
-    <p>© 2026 rayan Web Studio</p>
-  </footer>
-</body>
-</html>
+<header><div class="brand"><span>✦</span> ARYAN WEB STUDIO</div><nav><a href="#features">What we do</a><a href="#builder">Builder</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">Thoughtful digital experiences</div><h1>Make your ideas look like <em>they belong online.</em></h1><p class="lead">A simple, creative space to shape your next website. Choose a direction, make it yours, and bring your project to life.</p><div class="actions"><a class="btn dark" href="builder.html">Start building ↗</a><a class="btn light" href="#features">Explore the studio</a></div></div>
+<div class="visual" aria-label="Decorative website design preview"><div class="mock"><div class="mock-top"><strong>Studio / Preview</strong><span>Design 01</span></div><div class="mock-content"><small>YOUR NEXT CHAPTER</small><h2>Simple.<br>Clear.<br>Memorable.</h2><p>A considered digital presence, made to feel like you.</p><div class="mock-blocks"><div></div><div></div></div></div></div></div>
+</section>
+<section id="features"><div class="section-head"><div class="eyebrow">The studio approach</div><h2>Everything starts with a good idea.</h2><p class="lead">Build a clean foundation, personalize the details, and publish when you're ready.</p></div><div class="features"><article class="feature"><div class="num">01</div><h3>Start with a direction</h3><p>Pick a layout that gives your project a confident starting point.</p></article><article class="feature"><div class="num">02</div><h3>Make it your own</h3><p>Adjust your words, colors, images and links to reflect your vision.</p></article><article class="feature"><div class="num">03</div><h3>Take it with you</h3><p>Preview your work and download a standalone HTML page to continue.</p></article></div></section>
+<section class="builder-cta" id="builder"><div><div class="eyebrow" style="color:#c9c4b8">Your idea, your website</div><h2>Ready to create something?</h2><p>Open the website builder and start shaping your own online presence.</p></div><a class="btn" href="builder.html">Open Website Builder ↗</a></section>
+</main>
+<footer><span>© <span id="year"></span> Aryan Web Studio</span><span>Made for ideas worth sharing.</span></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body></html>
