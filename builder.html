@@ -415,129 +415,75 @@ ${reviews.map(review => `<div class="review-card"><p>“${review}”</p></div>`)
 renderGalleryManager();
 }
 
+
 function downloadSite(){
+  const content = document.getElementById("sitePreview").innerHTML;
 
-const content=document.getElementById("sitePreview").innerHTML;
+  const css = `
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;color:#222}
+    .site-nav{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;background:#fffdf8}
+    .logo{max-width:65px;max-height:45px;object-fit:contain}
+    .hero{text-align:center;padding:80px 8%;color:white;background-size:cover;background-position:center}
+    .hero h1{font-size:42px}
+    .hero p{line-height:1.7}
+    .hero button{padding:13px 22px;border:0;border-radius:8px;cursor:pointer}
+    .site-info{text-align:center;padding:35px 10%;line-height:1.7}
+    .site-footer{background:#222;color:white;text-align:center;padding:20px;font-size:14px}
+    .social-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:25px 0}
+    .social-links a{display:inline-block;padding:10px 18px;background:#222;color:white;text-decoration:none;border-radius:8px}
+    .services-section,.gallery-section,.reviews-section{padding:40px 7%;text-align:center}
+    .services-section{background:#f7f7fb}
+    .services-grid,.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:25px}
+    .service-card,.review-card{background:#f5efe4;padding:22px;border-radius:10px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:25px}
+    .gallery-grid img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    @media(max-width:600px){.hero{padding:55px 7%}.hero h1{font-size:30px}.site-nav{flex-wrap:wrap}}
+  </style>`;
 
-const css=`
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#222}
-.site-nav{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{max-width:65px;max-height:45px;object-fit:contain}
-.hero{text-align:center;padding:80px 8%;color:white;background-size:cover;background-position:center}
-.hero h1{font-size:42px}
-.hero p{line-height:1.7}
-.hero button{padding:13px 22px;border:0;border-radius:8px}
-.site-info{text-align:center;padding:35px 10%;line-height:1.7}
-.site-footer{
-.reviews-section {
-  padding: 40px 20px;
-  text-align: center;
-}
+  const title = esc(document.getElementById("name").value);
 
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  margin-top: 24px;
-}
-
-.review-card {
-  background: #f5efe4;
-  border: 1px solid #ddd2c0;
-  border-radius: 12px;
-  padding: 20px;
-  color: #222;
-}
-background:#222;
-color:white;
-text-align:center;
-padding:20px;
-font-size:14px;
-
-.social-links
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:12px;
-margin:25px 0;
-}
-
-.social-links a{
-display:inline-block;
-padding:10px 18px;
-background:#222;
-color:white;
-text-decoration:none;
-border-radius:8px;
-}
-
-.services-section{
-padding:40px 7%;
-text-align:center;
-background:#f7f7fb;
-}
-
-.services-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:18px;
-margin-top:25px;
-}
-
-.service-card{
-background:white;
-padding:25px 15px;
-border-radius:12px;
-box-shadow:0 3px 12px rgba(0,0,0,0.08);
-font-weight:bold;
-}
-
-.gallery-section{
-padding:40px 7%;
-text-align:center;
-background:#fff;
-}
-
-.gallery-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-gap:15px;
-margin-top:25px;
-}
-
-.gallery-grid img{
-width:100%;
-height:180px;
-object-fit:cover;
-border-radius:10px;
-}
-</style>`;
-
-const html=`<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(document.getElementById("name").value)}</title>
+<title>${title}</title>
 ${css}
 </head>
 <body>
 ${content}
+<script>
+function openGalleryImage(src){
+  const overlay=document.createElement("div");
+  overlay.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px";
+  const img=document.createElement("img");
+  img.src=src;
+  img.style.cssText="max-width:95%;max-height:90%;object-fit:contain";
+  overlay.appendChild(img);
+  overlay.onclick=()=>overlay.remove();
+  document.body.appendChild(overlay);
+}
+<\/script>
 </body>
 </html>`;
 
-const blob=new Blob([html],{type:"text/html"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="my-website.html";
-document.body.appendChild(a);
-a.click();
-a.remove();
+  const blob = new Blob([html], {
+    type: "text/html;charset=utf-8"
+  });
 
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "my-website.html";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
 function resetBuilder(){
