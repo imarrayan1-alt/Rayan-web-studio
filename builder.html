@@ -4,72 +4,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rayan Studio Website Builder</title>
+<title>ARYAN WEB STUDIO Website Builder</title>
+
 <style>
+:root{--cream:#f5f1e8;--paper:#fffdf8;--ink:#191916;--muted:#77746c;--line:#e2ddd2;--sand:#e7dfd1;--soft:#eee9df;--danger:#a23a32}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f9;color:#202333}
-header{background:#171b2e;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0;color:#9b8cff}
-button{border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-weight:bold}
-.primary{background:#6955e8;color:white}
-main{max-width:1250px;margin:30px auto;padding:0 18px}
-h1{margin-bottom:8px}
-.muted{color:#777}
-.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:22px 0}
-.template{background:white;border:2px solid transparent;border-radius:12px;padding:20px;cursor:pointer}
-.template.active{border-color:#6955e8}
-.template .preview{height:90px;border-radius:8px;display:grid;place-items:center;font-size:27px;margin-bottom:12px}
-.workspace{display:grid;grid-template-columns:330px 1fr;gap:20px}
-.panel,.preview-area{background:white;border-radius:13px;padding:22px}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;font:inherit}
-textarea{resize:vertical;min-height:85px}
-.preview-area{min-width:0}
-.site-preview{min-height:480px;border:1px solid #eee;border-radius:9px;overflow:hidden}
-.site-nav{padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
-.hero{text-align:center;padding:85px 8%;color:white}
-.hero h1{font-size:clamp(28px,5vw,48px)}
-.hero p{line-height:1.7}
-.hero button{margin-top:15px}
-.site-info{text-align:center;padding:35px 10%;line-height:1.7}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-@media(max-width:750px){.workspace{grid-template-columns:1fr}.hero{padding:55px 7%}}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"DM Sans",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+header{background:var(--ink);color:var(--cream);padding:20px clamp(20px,5vw,70px);display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 8px 30px #19191612}
+header h2{margin:0;color:var(--cream);font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.7px;font-size:25px}
+header span{font-size:10px;letter-spacing:2.4px;color:#c9c4b8;font-weight:600}
+main{max-width:1360px;margin:42px auto;padding:0 clamp(16px,3vw,34px)}
+main>h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5vw,58px);font-weight:500;letter-spacing:-1.8px;line-height:1.08;margin:0 0 12px}
+main>p.muted{font-size:15px;max-width:650px;line-height:1.8;margin:0 0 42px}
+main>h3{font-size:12px;text-transform:uppercase;letter-spacing:2px;margin:35px 0 14px;color:#69665e}
+button{border:1px solid transparent;border-radius:4px;padding:13px 18px;cursor:pointer;font-weight:650;font-size:12px;letter-spacing:.2px;transition:transform .2s,background .2s,border-color .2s}
+button:hover{transform:translateY(-2px)}
+.primary{background:var(--ink);color:var(--cream)}.primary:hover{background:#37362f}
+.secondary{background:#e9e3d7;color:var(--ink);border-color:#ded6c8}.secondary:hover{background:#ded6c8}
+.muted{color:var(--muted)}
+.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:20px 0 38px}
+.template{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:14px;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
+.template:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1a19150b}
+.template.active{border:1.5px solid var(--ink);box-shadow:0 0 0 2px #19191608}
+.template strong{display:block;padding:3px 4px 5px;font-size:13px}
+.preview{height:100px;border-radius:4px;display:grid;place-items:center;font-size:29px;margin-bottom:12px;background:var(--soft)!important;filter:saturate(.45)}
+.workspace{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:22px;align-items:start}
+.panel,.preview-area{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,2.5vw,28px);box-shadow:0 12px 40px #17171406}
+.panel{position:relative}
+.panel:before,.preview-area:before{content:"";display:block;height:3px;width:36px;background:var(--ink);margin-bottom:20px}
+.panel label{display:block;font-weight:650;font-size:12px;margin:18px 0 8px;color:#37362f}
+input,textarea{width:100%;padding:12px 13px;border:1px solid #ded9cf;background:#fffefa;border-radius:4px;font:inherit;font-size:13px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:#777267;box-shadow:0 0 0 3px #19191608}
+input[type=color]{height:45px;padding:4px;cursor:pointer}
+input[type=file]{font-size:12px;padding:9px;background:#f8f5ee}
+textarea{resize:vertical;min-height:100px}
+.site-preview{min-height:480px;border:1px solid #e6e1d7;border-radius:5px;overflow:hidden;background:white}
+.preview-area h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:26px;letter-spacing:-.5px;margin:0 0 18px}
+.site-nav{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;background:#fffdf8}
+.logo{max-width:65px;max-height:45px;object-fit:contain}
+.hero{text-align:center;padding:85px 8%;color:white;background-size:cover;background-position:center}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(28px,5vw,48px);letter-spacing:-1px}
+.hero p{line-height:1.8;font-size:15px}.hero button{margin-top:15px}
+.site-info{text-align:center;padding:35px 10%;line-height:1.7;background:#fffdf8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.gallery-section{padding:40px 7%;text-align:center;background:#fffdf8}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:25px}
+.gallery-grid img{width:100%;height:180px;object-fit:cover;border-radius:4px}
+.gallery-manager{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.gallery-manager img{width:100%;height:75px;object-fit:cover;border-radius:4px}
+.gallery-manager button{width:100%;margin-top:5px;padding:8px;background:#f2e2dc;color:var(--danger);font-size:11px;border-color:#e8cfc7}
+@media(max-width:850px){main{margin:28px auto}.workspace{grid-template-columns:1fr}.preview-area{min-width:0}.site-preview{min-height:400px}.panel{order:2}.preview-area{order:1}}
+@media(max-width:600px){header{padding:17px 20px}header h2{font-size:21px}header span{font-size:8px;letter-spacing:1.4px}main{margin:25px auto}main>p.muted{margin-bottom:30px}.templates{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.template{padding:10px}.preview{height:78px}.panel,.preview-area{padding:17px}.hero{padding:55px 7%}.hero h1{font-size:30px}.site-nav{flex-wrap:wrap;padding:15px 5%}.site-nav span{font-size:13px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid img{height:140px}.social-links{gap:8px}.social-links a{padding:9px 13px;font-size:13px}.site-footer{padding:16px 10px}}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>✦ Rayan Studio</h2>
-<span>FREE WEBSITE BUILDER</span>
+<h2>✦ ARYAN WEB STUDIO</h2>
+<span>Create your website free now</span>
 </header>
+
 <main>
-<h1>Create Your Website</h1>
-<p class="muted">Choose a template, customize your business website and preview it live.</p>
+<h1>Website Builder</h1>
+<p class="muted">Create your website free now</p>
+<p class="muted">Build and customize your own website with ARYAN WEB STUDIO.</p>
 
 <h3>1. Choose a template</h3>
+
 <div class="templates">
 <div class="template active" data-type="business" onclick="choose(this)">
-<div class="preview" style="background:#e9e5ff">🏢</div>
-<strong>Business</strong><p class="muted">Professional business site</p>
+<div class="preview" style="background:#e8dfd0">🏢</div>
+<strong>Business</strong>
 </div>
+
 <div class="template" data-type="restaurant" onclick="choose(this)">
-<div class="preview" style="background:#ffebd9">🍽️</div>
-<strong>Restaurant</strong><p class="muted">Food and restaurant site</p>
+<div class="preview" style="background:#e9e2d6">🍽️</div>
+<strong>Restaurant</strong>
 </div>
+
 <div class="template" data-type="portfolio" onclick="choose(this)">
-<div class="preview" style="background:#dff2ff">🎨</div>
-<strong>Portfolio</strong><p class="muted">Personal portfolio site</p>
+<div class="preview" style="background:#d9d5ca">🎨</div>
+<strong>Portfolio</strong>
 </div>
+
 <div class="template" data-type="shop" onclick="choose(this)">
-<div class="preview" style="background:#e0f4e5">🛍️</div>
-<strong>Online Shop</strong><p class="muted">Product showcase site</p>
+<div class="preview" style="background:#d8d8c9">🛍️</div>
+<strong>Online Shop</strong>
 </div>
 </div>
 
 <h3>2. Customize your website</h3>
+
 <div class="workspace">
+
 <section class="panel">
+
 <label>Business name</label>
 <input id="name" value="My Business" oninput="update()">
+
+<label>Upload logo</label>
+<input type="file" id="logoUpload" accept="image/*" onchange="uploadImage(this,'logo')">
 
 <label>Headline</label>
 <input id="headline" value="Welcome to My Business" oninput="update()">
@@ -81,37 +117,161 @@ textarea{resize:vertical;min-height:85px}
 <input id="buttonText" value="Contact Us" oninput="update()">
 
 <label>Background colour</label>
-<input id="colour" type="color" value="#6955e8" oninput="update()">
+<input id="colour" type="color" value="#191916" oninput="update()">
+
+<label>Upload background image</label>
+<input type="file" id="bgUpload" accept="image/*" onchange="uploadImage(this,'background')">
 
 <label>Contact email</label>
 <input id="email" type="email" placeholder="your@email.com" oninput="update()">
 
+<label>Instagram Link</label>
+<input id="instagram" type="url" placeholder="https://instagram.com/yourname" oninput="update()">
+
+<label>Facebook Link</label>
+<input id="facebook" type="url" placeholder="https://facebook.com/yourname" oninput="update()">
+
+<label>YouTube Link</label>
+<input id="youtube" type="url" placeholder="https://youtube.com/@yourname" oninput="update()">
+
+<label>Service 1</label>
+<input id="service1" type="text" placeholder="e.g. Web Design" oninput="update()">
+
+<label>Service 2</label>
+<input id="service2" type="text" placeholder="e.g. Digital Marketing" oninput="update()">
+
+<label>Service 3</label>
+<input id="service3" type="text" placeholder="e.g. Graphic Design" oninput="update()">
+
+<label>Customer Review 1</label>
+<input id="review1" type="text" placeholder="Customer review 1" oninput="update()">
+
+<label>Customer Review 2</label>
+<input id="review2" type="text" placeholder="Customer review 2" oninput="update()">
+
+<label>Customer Review 3</label>
+<input id="review3" type="text" placeholder="Customer review 3" oninput="update()">
+
+<label>Customer Review 4</label>
+<input id="review4" type="text" placeholder="Customer review 4" oninput="update()">
+
+<label>Customer Review 5</label>
+<input id="review5" type="text" placeholder="Customer review 5" oninput="update()">
+
+<label>Upload Gallery Images</label>
+<input type="file" id="galleryUpload" accept="image/*" multiple onchange="uploadGallery(this)">
+
+<div id="galleryManager" class="gallery-manager"></div>
+
 <div class="actions">
 <button class="primary" onclick="downloadSite()">Download Website</button>
+<button class="secondary" onclick="resetBuilder()">Reset</button>
 </div>
+
 </section>
 
 <section class="preview-area">
 <h3>3. Live Preview</h3>
 <div class="site-preview" id="sitePreview"></div>
-<p class="muted">Preview updates automatically as you edit.</p>
+<p class="muted">Your website preview updates automatically.</p>
 </section>
+
 </div>
 </main>
 
 <script>
 let selected="business";
+let logoData="";
+let backgroundData="";
+let galleryImages = [];
 
-function choose(el){
-document.querySelectorAll(".template").forEach(x=>x.classList.remove("active"));
-el.classList.add("active");
-selected=el.dataset.type;
+function uploadGallery(input){
+  const files = Array.from(input.files);
+
+  if(galleryImages.length + files.length > 12){
+    alert("Maximum 12 images allowed.");
+    input.value = "";
+    return;
+  }
+
+  files.forEach(file => {
+    if(!file.type.startsWith("image/") || file.size > 5*1024*1024){
+      alert("Only images smaller than 5 MB are allowed.");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+      galleryImages.push(e.target.result);
+      update();
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  input.value = "";
+}
+
+function renderGalleryManager(){
+  const manager = document.getElementById("galleryManager");
+
+  if(!manager) return;
+
+  manager.innerHTML = galleryImages.map((img,index)=>`
+    <div>
+      <img src="${img}" alt="Gallery image">
+      <button type="button" onclick="removeGalleryImage(${index})">
+        Delete
+      </button>
+    </div>
+  `).join("");
+}
+
+function removeGalleryImage(index){
+  galleryImages.splice(index,1);
+  update();
+}
+
+function openGalleryImage(src){
+  const overlay = document.createElement("div");
+
+  overlay.style.cssText = `
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:99999;
+    padding:20px;
+  `;
+
+  overlay.innerHTML = `
+    <button onclick="this.parentElement.remove()"
+      style="position:absolute;top:20px;right:25px;
+      font-size:30px;background:white;color:black;
+      border:0;border-radius:8px;padding:5px 15px;">
+      ×
+    </button>
+    <img src="${src}"
+      style="max-width:95%;max-height:90%;object-fit:contain;">
+  `;
+
+  document.body.appendChild(overlay);
+}
+
 const headlines={
 business:"Welcome to Our Business",
 restaurant:"Delicious Food, Made With Love",
 portfolio:"Hello, I'm a Creative Professional",
 shop:"Discover Our Products"
 };
+
+function choose(el){
+document.querySelectorAll(".template").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
+selected=el.dataset.type;
 document.getElementById("headline").value=headlines[selected];
 update();
 }
@@ -122,53 +282,296 @@ return String(value).replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
+function uploadImage(input,type){
+const file=input.files[0];
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+alert("Please select a valid image.");
+input.value="";
+return;
+}
+
+if(file.size>5*1024*1024){
+alert("Please select an image smaller than 5 MB.");
+input.value="";
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+if(type==="logo"){
+logoData=e.target.result;
+}else{
+backgroundData=e.target.result;
+}
+update();
+};
+
+reader.readAsDataURL(file);
+}
+
 function update(){
+const reviews = [1,2,3,4,5]
+.map(i => esc(document.getElementById("review"+i).value))
+.filter(review => review.trim() !== "");
+
 const name=esc(document.getElementById("name").value);
 const headline=esc(document.getElementById("headline").value);
 const description=esc(document.getElementById("description").value).replace(/\n/g,"<br>");
 const button=esc(document.getElementById("buttonText").value);
 const colour=document.getElementById("colour").value;
 const email=esc(document.getElementById("email").value);
-const emoji={business:"🏢",restaurant:"🍽️",portfolio:"🎨",shop:"🛍️"};
+const service1=esc(document.getElementById("service1").value);
+const service2=esc(document.getElementById("service2").value);
+const service3=esc(document.getElementById("service3").value);
+const instagram=esc(document.getElementById("instagram").value);
+const facebook=esc(document.getElementById("facebook").value);
+const youtube=esc(document.getElementById("youtube").value);
+
+const emoji={
+business:"🏢",
+restaurant:"🍽️",
+portfolio:"🎨",
+shop:"🛍️"
+};
+
+const logo=logoData?
+`<img class="logo" src="${logoData}" alt="Logo">`:
+"";
+
+const background=backgroundData?
+`background-image:linear-gradient(#0006,#0006),url('${backgroundData}');`:
+`background:${colour};`;
+
+const safeEmail=encodeURIComponent(document.getElementById("email").value.trim());
+
 document.getElementById("sitePreview").innerHTML=`
 <div class="site-nav">
-<strong>${emoji[selected]} ${name}</strong>
+<strong>${logo}${logo?"":" "+emoji[selected]} ${name}</strong>
 <span>Home　 About　 Contact</span>
 </div>
-<div class="hero" style="background:${colour}">
+
+<div class="hero" style="${background}">
 <h1>${headline}</h1>
 <p>${description}</p>
 <button style="background:white;color:${colour}"
-onclick="if('${email}')location.href='mailto:'+ '${email}'">
+onclick="if('${safeEmail}')location.href='mailto:'+decodeURIComponent('${safeEmail}')">
 ${button}
 </button>
 </div>
+
+<div class="social-links">
+${instagram.startsWith("https://") ? `<a href="${instagram}" target="_blank" rel="noopener">Instagram</a>` : ""}
+${facebook.startsWith("https://") ? `<a href="${facebook}" target="_blank" rel="noopener">Facebook</a>` : ""}
+${youtube.startsWith("https://") ? `<a href="${youtube}" target="_blank" rel="noopener">YouTube</a>` : ""}
+</div>
+
 <div class="site-info">
 <h2>About ${name}</h2>
 <p>${description}</p>
 ${email?`<p>Contact: ${email}</p>`:""}
-</div>`;
+</div>
+
+${service1 || service2 || service3 ? `
+<div class="services-section">
+<h2>Our Services</h2>
+<div class="services-grid">
+${service1 ? `<div class="service-card">${service1}</div>` : ""}
+${service2 ? `<div class="service-card">${service2}</div>` : ""}
+${service3 ? `<div class="service-card">${service3}</div>` : ""}
+</div>
+</div>
+` : ""}
+
+${galleryImages.length ? `
+<div class="gallery-section">
+<h2>Our Gallery</h2>
+<div class="gallery-grid">
+${galleryImages.map(img=>`
+<img src="${img}" alt="Gallery image"
+onclick="openGalleryImage('${img}')"
+style="cursor:pointer">
+`).join("")}
+</div>
+</div>
+` : ""}
+
+${reviews.length ? `
+<section class="reviews-section">
+<h2>Customer Reviews</h2>
+<div class="reviews-grid">
+${reviews.map(review => `<div class="review-card"><p>“${review}”</p></div>`).join("")}
+</div>
+</section>
+` : ""}
+
+<footer class="site-footer">
+© ${new Date().getFullYear()} ${name}. All rights reserved.
+</footer>
+`;
+
+renderGalleryManager();
 }
 
 function downloadSite(){
+
 const content=document.getElementById("sitePreview").innerHTML;
-const css=`<style>
+
+const css=`
+<style>
+*{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:#222}
-.site-nav{padding:22px 7%;display:flex;justify-content:space-between}
-.hero{text-align:center;padding:80px 8%;color:white}
+.site-nav{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{max-width:65px;max-height:45px;object-fit:contain}
+.hero{text-align:center;padding:80px 8%;color:white;background-size:cover;background-position:center}
 .hero h1{font-size:42px}
 .hero p{line-height:1.7}
 .hero button{padding:13px 22px;border:0;border-radius:8px}
 .site-info{text-align:center;padding:35px 10%;line-height:1.7}
+.site-footer{
+.reviews-section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.review-card {
+  background: #f5efe4;
+  border: 1px solid #ddd2c0;
+  border-radius: 12px;
+  padding: 20px;
+  color: #222;
+}
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+font-size:14px;
+
+.social-links
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin:25px 0;
+}
+
+.social-links a{
+display:inline-block;
+padding:10px 18px;
+background:#222;
+color:white;
+text-decoration:none;
+border-radius:8px;
+}
+
+.services-section{
+padding:40px 7%;
+text-align:center;
+background:#f7f7fb;
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:18px;
+margin-top:25px;
+}
+
+.service-card{
+background:white;
+padding:25px 15px;
+border-radius:12px;
+box-shadow:0 3px 12px rgba(0,0,0,0.08);
+font-weight:bold;
+}
+
+.gallery-section{
+padding:40px 7%;
+text-align:center;
+background:#fff;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:25px;
+}
+
+.gallery-grid img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+}
 </style>`;
-const html=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(document.getElementById("name").value)}</title>${css}</head><body>${content}</body></html>`;
+
+const html=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(document.getElementById("name").value)}</title>
+${css}
+</head>
+<body>
+${content}
+</body>
+</html>`;
+
 const blob=new Blob([html],{type:"text/html"});
 const url=URL.createObjectURL(blob);
 const a=document.createElement("a");
-a.href=url;a.download="my-business-website.html";a.click();
-URL.revokeObjectURL(url);
+a.href=url;
+a.download="my-website.html";
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
+function resetBuilder(){
+if(!confirm("Reset all your changes?"))return;
+
+document.getElementById("name").value="My Business";
+document.getElementById("headline").value="Welcome to My Business";
+document.getElementById("description").value="We provide quality products and services for our customers. Contact us today to learn more.";
+document.getElementById("buttonText").value="Contact Us";
+document.getElementById("colour").value="#191916";
+document.getElementById("email").value="";
+document.getElementById("logoUpload").value="";
+document.getElementById("bgUpload").value="";
+document.getElementById("instagram").value="";
+document.getElementById("facebook").value="";
+document.getElementById("youtube").value="";
+document.getElementById("service1").value="";
+document.getElementById("service2").value="";
+document.getElementById("service3").value="";
+logoData="";
+backgroundData="";
+galleryImages=[];
+document.getElementById("galleryUpload").value="";
+selected="business";
+
+document.querySelectorAll(".template").forEach(x=>{
+x.classList.toggle("active",x.dataset.type==="business");
+});
+
+update();
+}
+
 update();
 </script>
+
 </body>
 </html>
